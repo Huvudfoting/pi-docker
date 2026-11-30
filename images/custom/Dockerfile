@@ -23,7 +23,7 @@ RUN npm install -g \
     pi-rewind-hook@1.8.9 \
     pi-web-access@0.48.0 \
     pi-ask-user@0.17.2 \
-    @specode/pi-subscription-usage@1.5.0
+    @specode/pi-subscription-usage@2.0.0
 
 # Peers are host-supplied; without the flag npm bundles a duplicate ~160 MB Pi tree.
 RUN npm install -g --legacy-peer-deps @cad0p/pi-deepinfra-provider@0.1.5
