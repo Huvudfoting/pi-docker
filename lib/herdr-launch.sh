@@ -1,11 +1,11 @@
 # Herdr-specific support for bin/pi; source only, not an executable.
-# The launcher supplies script/root and fail(). Selection state is
+# The launcher supplies script/state_dir and fail(). Selection state is
 # workspace/name/image/session. Only herdr_load_restore changes workspace/name/image and
 # sets restore_ref/restore_filename; herdr_prepare sets container environment.
 
 readonly HERDR_SESSION_NAMESPACE=/pi/herdr-sessions
-readonly HERDR_RECORDS="$root/data/herdr-launches"
-readonly HERDR_EXTENSION="$root/data/config/extensions/herdr-agent-state.ts"
+readonly HERDR_RECORDS="$state_dir/herdr-launches"
+readonly HERDR_EXTENSION="$state_dir/config/extensions/herdr-agent-state.ts"
 readonly HERDR_INSTALL_COMMAND='bin/herdr-extension install'
 
 herdr_storage_key() {

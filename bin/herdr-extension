@@ -3,7 +3,7 @@
 set -euo pipefail
 script="$(realpath -- "${BASH_SOURCE[0]}")"
 root="$(dirname -- "$(dirname -- "$script")")"
-config="$root/data/config"
+config="${HOME:?HOME must be set}/.pi-docker/config"
 extension="$config/extensions/herdr-agent-state.ts"
 source "$root/lib/herdr-extension.sh"
 
@@ -22,7 +22,7 @@ sets fake pane variables or changes your shell environment.
 Herdr must already be installed. Uses executable HERDR_BIN_PATH when supplied,
 otherwise herdr on PATH. No Docker, active pane, or image rebuild is needed.
 Uninstall removes the managed reporter, not image resources, credentials or sessions.'
-  printf '\nDeployment configuration: %q\nManaged extension: %q\n' "$config" "$extension"
+  printf '\nUser configuration: %q\nManaged extension: %q\n' "$config" "$extension"
 }
 
 fail() { printf 'herdr-extension: %s\n' "$*" >&2; exit 2; }
@@ -34,7 +34,7 @@ case "${1:-install}" in
 esac
 [[ "$(uname -s)" == Linux ]] || fail "This Docker-Pi integration currently supports local Linux hosts only."
 
-# An unconfigured deployment needs no uninstall and must not create private state.
+# Uninstall must not create private state for an unconfigured user.
 if [[ "$action" == uninstall && ! -e "$config" && ! -L "$config" ]]; then
   printf 'No Docker-Pi configuration at %q; nothing to uninstall.\n' "$config"
   exit 0
@@ -44,12 +44,11 @@ herdr_resolve_binary || exit 2
 command -v flock >/dev/null 2>&1 || fail "flock is required for safe shared integration preparation (install util-linux on the host)."
 
 if [[ "$action" != uninstall ]]; then
-  # Do not change permissions or contents of existing shared configuration.
   (umask 077; mkdir -p -- "$config") \
-    || fail "Cannot create $config. Run as the deployment owner, not with sudo."
+    || fail "Cannot create $config. Run as the user who launches Pi, not with sudo."
 fi
 [[ -d "$config" && -w "$config" ]] \
-  || fail "Configuration directory is not writable: $config. Run as the deployment owner; do not use sudo."
+  || fail "Configuration directory is not writable: $config. Run as the user who launches Pi, not with sudo."
 
 # Keep the lock file: unlinking it could give concurrent processes different locks.
 exec 9>"$config/.herdr-integration.lock"

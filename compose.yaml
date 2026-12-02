@@ -22,7 +22,7 @@ services:
       - ${PI_SESSIONS:?}:${PI_SESSION_TARGET:-/pi/sessions}
       - ${PI_WORKSPACE:?}:/workspace
       - { <<: *readonly-bind, source: "${GH_CONFIG:?}", target: /run/gh-config }
-      # Never mount repository root here: it contains private data/ and .git/.
+      # Mount only runtime resources, not repository metadata.
       # Expose only these deployment paths at the stable container namespace.
       - { <<: *readonly-bind, source: ./bin, target: /opt/pi-docker/bin }
       - { <<: *readonly-bind, source: ./lib, target: /opt/pi-docker/lib }

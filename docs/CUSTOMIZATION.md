@@ -83,8 +83,8 @@ The required Herdr reporter is separate and host-managed; see
 
 | Host/source | Container | Loading/scope |
 |---|---|---|
-| `data/config/settings.json` | `/pi/agent/` | Shared settings; Pi auto-loads `AGENTS.md` there if present |
-| `data/config/extensions/`, `data/config/skills/` | `/pi/agent/extensions/`, `/pi/agent/skills/` | Shared discovery |
+| `~/.pi-docker/config/settings.json` | `/pi/agent/` | Shared settings; Pi auto-loads `AGENTS.md` there if present |
+| `~/.pi-docker/config/extensions/`, `~/.pi-docker/config/skills/` | `/pi/agent/extensions/`, `/pi/agent/skills/` | Shared discovery |
 | `extensions/` | `/opt/pi-docker/extensions/` | Common launcher; read-only |
 | `<project>/.pi/` | `/workspace/.pi/` | Project settings/extensions/skills; subject to Pi trust |
 | `images/custom/AGENTS.md`, `images/custom/skills/` | `/usr/local/share/pi-custom/` | Baked into custom; image entrypoint loads them |
@@ -95,7 +95,7 @@ skills use directories containing `SKILL.md`. Mounted `skills/` is not loaded
 wholesale: the launcher explicitly selects integration skills.
 
 **Images do not isolate shared configuration or conversations.** Optional
-resources in `data/config/` can load with base too. Keep image-specific resources
+resources in `~/.pi-docker/config/` can load with base too. Keep image-specific resources
 in the derived image; do not remove the host-managed Herdr reporter.
 
 ## Applying changes
