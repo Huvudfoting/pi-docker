@@ -57,16 +57,19 @@ New pane shells must resolve `pi` to this launcher. See [Herdr setup](HERDR_INTE
 |---|---|---|
 | Selected project | `/workspace` | Writable project |
 | Allowlisted `bin/`, `lib/`, `docs/`, `images/`, `extensions/`, `skills/`, README and Compose files | `/opt/pi-docker/<path>` | Read-only deployment paths; no repository-root mount |
-| `data/config/` | `/pi/agent` | Shared writable settings, models, credentials, resources |
-| `data/gh-config/` | `/run/gh-config` | Read-only GitHub credentials; may be empty |
-| `data/sessions/<name>-<path-hash>/` | `/pi/sessions`, or `/pi/herdr-sessions/<key>` | Writable conversations |
-| `data/herdr-launches/` | Not separately mounted | Host-only native-restore records |
+| `~/.pi-docker/config/` | `/pi/agent` | Writable settings, models, credentials, resources |
+| `~/.pi-docker/gh-config/` | `/run/gh-config` | Read-only GitHub credentials; may be empty |
+| `~/.pi-docker/sessions/<name>-<path-hash>/` | `/pi/sessions`, or `/pi/herdr-sessions/<key>` | Writable conversations |
+| `~/.pi-docker/herdr-launches/` | Not mounted | Host-only native-restore records |
 | Readable `~/.gitconfig` | `/home/node/.gitconfig` | Read-only; omit with `--no-host-gitconfig` |
+
+State is private to the launching user and shared by that user's launches,
+regardless of which installation they use. The launcher does not use checkout-local
+`data/`; sign in again if that was where your credentials were stored.
 
 The launcher appends `docs/AGENTS.md`; it is not a repository-root instruction
 file. Mounted source may be newer than the image. Builds use only `images/`,
 with a narrow allowlist in `images/.dockerignore`; custom copies its own resources.
-Never bind the repository root at `/opt/pi-docker`: it contains private state.
 
 ## Security and concurrency
 
@@ -79,9 +82,9 @@ Never bind the repository root at `/opt/pi-docker`: it contains private state.
   restrict the upstream socket API.
 - Pi, extensions, and tools can read mounted credentials. Read-only prevents
   modification through that mount, not disclosure or remote API writes.
-- Keep secrets only in private `data/`, not deployment paths. Mounting this
-  repository root as the project also exposes private `data/` through writable
-  `/workspace`; choose a narrower project when possible. Back up credentials, sessions, and restore records privately.
+- Keep `~/.pi-docker/` private (mode `0700`). Do not select your home directory
+  or any directory containing this state as the workspace: that exposes it
+  through writable `/workspace`. Back up credentials, sessions, and restore records privately.
 - Containers/images do not isolate shared configuration or concurrent checkout
   writes. Use separate worktrees for writing agents and avoid concurrent credential
   refresh/configuration changes. See [credential handling](AUTHENTICATION.md).
@@ -103,12 +106,12 @@ Never bind the repository root at `/opt/pi-docker`: it contains private state.
 For Compose diagnostics, supply launcher variables explicitly; output may expose paths:
 
 ```bash
-PI_CONFIG="$PWD/data/config" GH_CONFIG="$PWD/data/gh-config" \
-PI_SESSIONS="$PWD/data/sessions/check" PI_WORKSPACE="$PWD/docs" \
+PI_CONFIG="$HOME/.pi-docker/config" GH_CONFIG="$HOME/.pi-docker/gh-config" \
+PI_SESSIONS="$HOME/.pi-docker/sessions/check" PI_WORKSPACE="$PWD/docs" \
 PI_UID="$(id -u)" PI_GID="$(id -g)" \
   docker compose -f compose.yaml config
 ```
 
 Exit Pi to remove its container. Remove the launcher symlink when no longer
-needed. Delete private `data/` only deliberately after backup; model servers are
+needed. Delete `~/.pi-docker/` only deliberately after backup; model servers are
 unaffected.

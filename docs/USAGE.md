@@ -50,13 +50,13 @@ See [change handling](CUSTOMIZATION.md#applying-changes).
 
 ## Conversations and concurrency
 
-Storage is `data/sessions/<name>-<workspace-path-hash>/`. Launching again selects
+Storage is `~/.pi-docker/sessions/<name>-<workspace-path-hash>/`. Launching again selects
 that storage; `--continue` or `--resume` reopens a conversation. Different names
 separate storage, **not files**. Changing images also does not isolate storage.
 Use separate Git worktrees for concurrent writing agents.
 
-All images share configuration, credentials, extensions, and skills in
-`data/config/`. Avoid concurrent configuration writes; see [mounts and security](SETUP.md).
+Your launches share configuration, credentials, extensions, and skills in
+`~/.pi-docker/config/`. Avoid concurrent configuration writes; see [mounts and security](SETUP.md).
 
 ## Herdr and GitHub
 

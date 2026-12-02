@@ -4,6 +4,7 @@ set -euo pipefail
 # Resolve this deployment through symlinks, independently of the workspace.
 script="$(realpath -- "${BASH_SOURCE[0]}")"
 root="$(dirname -- "$(dirname -- "$script")")"
+readonly state_dir="${HOME:?HOME must be set}/.pi-docker"
 
 fail() { printf 'pi-docker: %s\n' "$*" >&2; exit 2; }
 
@@ -96,7 +97,7 @@ resolve_selection() {
     || fail "Invalid storage name: $name. Use letters, digits, dots, underscores, or hyphens; e.g. --name backend."
   # Preserve the existing standalone workspace/name-based storage layout.
   hash="$(printf '%s' "$workspace" | sha256sum | cut -c1-12)"
-  session="$root/data/sessions/${name}-${hash}"
+  session="$state_dir/sessions/${name}-${hash}"
 }
 
 require_docker() {
@@ -115,11 +116,10 @@ require_docker() {
 }
 
 prepare_environment() {
-  mkdir -p "$session" "$root/data/config"
-  # An empty directory permits unauthenticated use; never generate credentials.
-  (umask 077; mkdir -p "$root/data/gh-config")
-  export GH_CONFIG="$root/data/gh-config"
-  export PI_CONFIG="$root/data/config"
+  # An empty GitHub config permits unauthenticated use; never generate credentials.
+  (umask 077; mkdir -p -- "$session" "$state_dir/config" "$state_dir/gh-config")
+  export GH_CONFIG="$state_dir/gh-config"
+  export PI_CONFIG="$state_dir/config"
   export PI_SESSIONS="$session"
   export PI_WORKSPACE="$workspace"
   export PI_SESSION_TARGET

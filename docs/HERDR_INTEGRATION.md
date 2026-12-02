@@ -61,8 +61,8 @@ pi /absolute/path/to/project --name backend --herdr -- --continue
 ```
 
 Native restore recovers workspace, storage, image, and conversation—not all
-original flags—and requires integration. Back up `data/herdr-launches/` together
-with `data/sessions/`. Missing records/workspaces/sessions abort rather than
+original flags—and requires integration. Back up `herdr-launches/` together with
+`sessions/` in `~/.pi-docker/`. Missing records/workspaces/sessions abort rather than
 create a replacement. `/pi/herdr-sessions/<key>/` paths belong to the restore
 protocol; do not construct them manually.
 
@@ -74,7 +74,7 @@ conversations or files.
 
 | Resource | Owner/location |
 |---|---|
-| Required official Pi reporter | Host Herdr installs `data/config/extensions/herdr-agent-state.ts`, discovered at `/pi/agent/extensions/herdr-agent-state.ts` |
+| Required official Pi reporter | Host Herdr installs `~/.pi-docker/config/extensions/herdr-agent-state.ts`, discovered at `/pi/agent/extensions/herdr-agent-state.ts` |
 | Container CLI and official skill | Base image; `/usr/local/bin/herdr` and `/usr/local/share/pi-skills/herdr/SKILL.md` |
 | Docker adapter skill/script | Mounted repository: `/opt/pi-docker/skills/pi-docker-herdr/` |
 

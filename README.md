@@ -75,7 +75,7 @@ Guide commands run on the host from this repository root unless marked otherwise
 Host tooling lives in `bin/` and `lib/`, build recipes in `images/`, and shared
 resources in `extensions/` and `skills/`. Builds use only `images/`; containers
 mount allowlisted deployment paths at `/opt/pi-docker`, not the repository root.
-Private state lives in ignored `data/`: **back it up privately; never publish it.**
+Each user's state lives in `~/.pi-docker/`: **back it up privately; never publish it.**
 
 ## Tests
 

@@ -1,5 +1,4 @@
-# Credentials, mutable configuration, sessions, and local environment files.
-/data/
+# Local environment files.
 .env
 .env.*
 !.env.example

@@ -1,5 +1,4 @@
 # Only image recipes and explicitly safe custom resources enter the context.
-# Private data/, configuration, and repository metadata are outside images/.
 **
 !.dockerignore
 !base/
