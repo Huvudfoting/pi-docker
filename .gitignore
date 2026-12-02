@@ -1,7 +1,3 @@
-# Keep old checkout-local state out of Git even though the launcher no longer uses it.
-/data/
-/.pi-docker/
-
 # Local environment files.
 .env
 .env.*
