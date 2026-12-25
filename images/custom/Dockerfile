@@ -21,8 +21,8 @@ RUN apt-get update \
 # Pin reviewed extension releases; changing a version also invalidates this layer.
 RUN npm install -g \
     pi-rewind-hook@1.8.9 \
-    pi-web-access@0.48.0 \
-    pi-ask-user@0.17.2 \
+    pi-web-access@0.49.0 \
+    pi-ask-user@0.18.0 \
     @specode/pi-subscription-usage@2.0.0
 
 # Peers are host-supplied; without the flag npm bundles a duplicate ~160 MB Pi tree.
